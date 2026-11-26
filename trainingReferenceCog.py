@@ -857,6 +857,7 @@ class TrainingReferenceCog(commands.Cog):
             "**Ranking Up**\n" + self.data["rankingup"],
             "**Retraining**\n" + retraining,
             "**Learning New Moves**\n" + learning,
+            "**Training Pokémon of a Higher Rank**\n" + self.data["higherranktraining"],
         ]
         chunks = self._training_rule_chunks(sections)
 

@@ -7,10 +7,17 @@
     "Accuracy1": "Strength",
     "Accuracy2": "Brawl",
     "Target": "Foe",
-    "Effect": "Recoil.",
-    "Description": "A shadowy aura ram attack that also rebounds on the User.",
+    "Effect": "-4 Accuracy. Deal Damage equal to the Target's Remaining HP, plus 1.",
+    "Description": "A devastating shadowy attack where the user attempts to OHKO the target.",
     "_id": "shadow-end",
-    "Attributes": {},
-    "AddedEffects": {},
+    "Attributes": {
+        "AccuracyReduction": -4
+    },
+    "AddedEffects": {
+        "FixedDamage": {
+            "Type": "OneHitKO",
+            "Target": "Targets"
+        }
+    },
     "Category": "Physical"
 }

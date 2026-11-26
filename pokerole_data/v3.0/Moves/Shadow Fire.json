@@ -7,8 +7,8 @@
   "Accuracy1": "Dexterity",
   "Accuracy2": "Channel",
   "Target": "Foe",
-  "Effect": "Projectile Move. Roll 3 Chance Dice to Burn (1) the Target.",
-  "Description": "A shadowy fireball attack that may inflict a .",
+  "Effect": "Projectile. Roll 3 Chance Dice to inflict Burn (1) on the Target.",
+  "Description": "A shadowy fireball attack that may inflict a burn.",
   "_id": "shadow-fire",
   "Attributes": {
     "ProjectileMove": true

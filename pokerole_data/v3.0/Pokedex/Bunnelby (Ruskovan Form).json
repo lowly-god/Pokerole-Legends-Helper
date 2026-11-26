@@ -34,7 +34,13 @@
     "Pounds": 11.0
   },
   "DexDescription": "It lives on the Tundra and above the snowline, making elaborate burrows. It's main predator is Tungryph.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Diggersby (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

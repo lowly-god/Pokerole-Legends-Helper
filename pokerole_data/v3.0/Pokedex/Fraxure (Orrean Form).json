@@ -34,7 +34,18 @@
     "Pounds": 83.0
   },
   "DexDescription": "It has an angry temperament, and will but heads with other Pokémon and people in its territory.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Axew (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    },
+    {
+      "To": "Haxorus (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

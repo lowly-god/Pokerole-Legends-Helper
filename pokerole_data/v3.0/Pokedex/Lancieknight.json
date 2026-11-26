@@ -34,7 +34,16 @@
     "Pounds": 198.0
   },
   "DexDescription": "It lives by a knightly code of chivalry, though it still has airs of superiority. Its battle prowess are second to none.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Bisharp (Kalosian Form)",
+      "DisplayMethod": "Medium Evolution while holding Leader's Crest.",
+      "Kind": "Level",
+      "Speed": "Medium",
+      "Item": "Leader's Crest",
+      "Special": "Medium Evolution while holding Leader's Crest."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 286.0
   },
   "DexDescription": "It rules the rooftops of the city, though it hardly ever enters combat. When it does however, it just turns invisible and beats its opponents without breaking a sweat.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Morgrem (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -36,10 +36,6 @@
   "DexDescription": "First it was just a passing shadow, a shady lurker on the other side of the abyss, but then today it made an appearance. The creature attached itself to our light sources, depleting them until it was all in darkness.",
   "Evolutions": [
     {
-      "To": "Necrozma (Ultra Burst Form)",
-      "Kind": "Special"
-    },
-    {
       "To": "Necrozma (Dusk Mane Form)",
       "Kind": "Transform",
       "DisplayMethod": "Use N-Solarizer.",

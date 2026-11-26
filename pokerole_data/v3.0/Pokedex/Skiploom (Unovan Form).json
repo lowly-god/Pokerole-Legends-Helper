@@ -40,6 +40,11 @@
       "DisplayMethod": "Use Toxin Stone.",
       "Kind": "Stone",
       "Item": "Toxin Stone"
+    },
+    {
+      "From": "Hoppip (Unovan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
     }
   ],
   "Image": "",

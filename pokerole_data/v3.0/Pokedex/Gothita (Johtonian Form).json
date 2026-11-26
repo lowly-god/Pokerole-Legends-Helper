@@ -34,7 +34,13 @@
     "Pounds": 11.0
   },
   "DexDescription": "It imitates human royalty, often decorating and adorning itself with flowers and trinkets, though these often weigh it down making it clumsy.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Gothorita (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,18 @@
     "Pounds": 39.0
   },
   "DexDescription": "It believes itself to be a princess, it has been known to spend up to 8 hours a day staring at its own reflection. It slaps those its dislikes with its long sleeve like arms.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Gothita (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Gothitelle (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

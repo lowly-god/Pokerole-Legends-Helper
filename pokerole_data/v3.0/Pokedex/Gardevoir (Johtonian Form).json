@@ -34,7 +34,15 @@
     "Pounds": 117.0
   },
   "DexDescription": "Known as the witch of the sea, this semi aquatic Pokémon is a powerful psychic, able to create whirlPools and vortexes with its powers. It is known to sink ships if it believes it has been slighted by their crew.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Kirlia (Johtonian Form)",
+      "DisplayMethod": "Female only. Use Shiny Stone.",
+      "Kind": "Stone",
+      "Item": "Shiny Stone",
+      "Gender": "Female"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -1,0 +1,13 @@
+{
+  "Name": "Leader's Crest",
+  "_id": "leaders-crest",
+  "Source": "Legends Rules Expansion",
+  "PMD": false,
+  "Pocket": "General Items",
+  "Category": "General Items",
+  "Description": "Evolves: Bisharp → Kingambit; Bisharp (Kalosian Form) → Lancieknight.",
+  "OneUse": false,
+  "TrainerPrice": "8000",
+  "Cures": "",
+  "Image": ""
+}

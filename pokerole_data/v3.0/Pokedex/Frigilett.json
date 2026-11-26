@@ -34,7 +34,13 @@
     "Pounds": 88.0
   },
   "DexDescription": "It's warm feathery pelt is the perfect camouflage for the snowy mountains and tundra it calls home. It is prized by poachers and hunters.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Tungryph",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

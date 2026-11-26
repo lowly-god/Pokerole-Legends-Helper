@@ -1,0 +1,219 @@
+{
+  "Number": 1017,
+  "DexID": "1017",
+  "Name": "Ogerpon",
+  "Type1": "Grass",
+  "Type2": "",
+  "BaseHP": 4,
+  "Strength": 2,
+  "MaxStrength": 5,
+  "Dexterity": 3,
+  "MaxDexterity": 6,
+  "Vitality": 2,
+  "MaxVitality": 5,
+  "Special": 2,
+  "MaxSpecial": 4,
+  "Insight": 3,
+  "MaxInsight": 6,
+  "Ability1": "Defiant",
+  "Ability2": "",
+  "HiddenAbility": "",
+  "EventAbilities": "",
+  "RecommendedRank": "Ace",
+  "GenderType": "F",
+  "Legendary": true,
+  "GoodStarter": false,
+  "_id": "ogerpon",
+  "DexCategory": "Mask Pokémon",
+  "Height": {
+    "Meters": 1.2,
+    "Feet": 4.0
+  },
+  "Weight": {
+    "Kilograms": 40.0,
+    "Pounds": 88.0
+  },
+  "DexDescription": "Ancient myths and legends remain alive to this day. It is said Kitakami is visited by a mischievous creature during the festival of masks. The creature appears playful & wears a mask as disguise to steal snacks.",
+  "Evolutions": [
+    {
+      "To": "Ogerpon (Teal Mask Form)",
+      "Kind": "Transform",
+      "DisplayMethod": "Use Teal Mask.",
+      "Item": "Teal Mask",
+      "Special": "Use Teal Mask."
+    },
+    {
+      "To": "Ogerpon (Wellspring Mask Form)",
+      "Kind": "Transform",
+      "DisplayMethod": "Use Wellspring Mask.",
+      "Item": "Wellspring Mask",
+      "Special": "Use Wellspring Mask."
+    },
+    {
+      "To": "Ogerpon (Hearthflame Mask Form)",
+      "Kind": "Transform",
+      "DisplayMethod": "Use Hearthflame Mask.",
+      "Item": "Hearthflame Mask",
+      "Special": "Use Hearthflame Mask."
+    },
+    {
+      "To": "Ogerpon (Cornerstone Mask Form)",
+      "Kind": "Transform",
+      "DisplayMethod": "Use Cornerstone Mask.",
+      "Item": "Cornerstone Mask",
+      "Special": "Use Cornerstone Mask."
+    },
+    {
+      "To": "Ogerpon (Mega Form)",
+      "Kind": "Mega",
+      "DisplayMethod": "Mega Evolution using Ogerponite.",
+      "Item": "Ogerponite"
+    }
+  ],
+  "Image": "",
+  "Moves": [
+    {
+      "Learned": "Starter",
+      "Name": "Vine Whip"
+    },
+    {
+      "Learned": "Starter",
+      "Name": "Quick Attack"
+    },
+    {
+      "Learned": "Rookie",
+      "Name": "Focus Energy"
+    },
+    {
+      "Learned": "Rookie",
+      "Name": "Growth"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Leech Seed"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Double Kick"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Scary Face"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Low Sweep"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Protect"
+    },
+    {
+      "Learned": "Standard",
+      "Name": "Ivy Cudgel"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Asteroid Shot"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Taunt"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Follow Me"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "U-Turn"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Charm"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Slam"
+    },
+    {
+      "Learned": "Advanced",
+      "Name": "Synthesis"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Throat Chop"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Spiky Shield"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Superpower"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Power Whip"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Wood Hammer"
+    },
+    {
+      "Learned": "Expert",
+      "Name": "Play Rough"
+    },
+    {
+      "Learned": "Ace",
+      "Name": "Grassy Terrain"
+    },
+    {
+      "Learned": "Ace",
+      "Name": "Grassy Glide"
+    },
+    {
+      "Learned": "Ace",
+      "Name": "Jungle Healing"
+    }
+  ],
+  "AuthoritativeMachinePools": true,
+  "TMTRTutor": [
+    "Brick Break",
+    "Bullet Seed",
+    "Encore",
+    "Endure",
+    "Energy Ball",
+    "Facade",
+    "False Swipe",
+    "Fling",
+    "Giga Drain",
+    "Giga Impact",
+    "Grass Knot",
+    "Helping Hand",
+    "Knock Off",
+    "Lash Out",
+    "Leaf Storm",
+    "Low Kick",
+    "Magical Leaf",
+    "Rain Dance",
+    "Rest",
+    "Reversal",
+    "Rock Tomb",
+    "Sandstorm",
+    "Seed Bomb",
+    "Sleep Talk",
+    "Solar Beam",
+    "Solar Blade",
+    "Spikes",
+    "Stomping Tantrum",
+    "Substitute",
+    "Sunny Day",
+    "Swords Dance",
+    "Take Down",
+    "Tera Blast",
+    "Trailblaze",
+    "Zen Headbutt"
+  ],
+  "HM": []
+}

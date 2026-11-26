@@ -34,7 +34,13 @@
     "Pounds": 46.0
   },
   "DexDescription": "Hoothoots tail appears to look like a view into space itself, many have attempted to decipher if it is a view into known parts of the cosmos.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Noctowl (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

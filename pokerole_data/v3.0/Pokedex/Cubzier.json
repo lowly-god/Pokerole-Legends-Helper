@@ -34,7 +34,13 @@
     "Pounds": 25.0
   },
   "DexDescription": "A native of the far off Pachir region. It's body can switch between solid or gas at will. It is often seen at temples where the scent of its incense fills the air.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Bengaroma",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -40,6 +40,11 @@
       "DisplayMethod": "Use Toxin Stone.",
       "Kind": "Stone",
       "Item": "Toxin Stone"
+    },
+    {
+      "From": "Jangmo-o (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
     }
   ],
   "Image": "",

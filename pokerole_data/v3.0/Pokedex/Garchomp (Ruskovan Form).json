@@ -40,6 +40,11 @@
       "Kind": "Mega",
       "DisplayMethod": "Mega Evolution using (Ruskovan) Garchompite.",
       "Item": "(Ruskovan) Garchompite"
+    },
+    {
+      "From": "Gabite (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
     }
   ],
   "Image": "",

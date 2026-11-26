@@ -34,7 +34,13 @@
     "Pounds": 97.0
   },
   "DexDescription": "It is vain and standoffish, fully believing itself to be royalty. It bosses around other weaker Pokémon as if they where servants.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Gothorita (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -36,7 +36,7 @@
   "DexDescription": "Ancient myths and legends remain alive to this day. It is said Kitakami is visited by an angry creature during the festival of masks. The creature looks menacing and sets the town's decoration on fire.",
   "Evolutions": [
     {
-      "From": "Ogerpon (Hearthflame Mask Form)",
+      "From": "Ogerpon",
       "Kind": "Mega",
       "DisplayMethod": "Mega Evolution using Ogerponite.",
       "Item": "Ogerponite"

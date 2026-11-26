@@ -34,7 +34,13 @@
     "Pounds": 52.0
   },
   "DexDescription": "It whirls its arms like a dynamo creating a charge, when it creates a spark it can turn them into small explosions that burn with a bright yellow fire.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Electabuzz (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

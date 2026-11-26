@@ -43,7 +43,8 @@
     {
       "To": "Kingambit",
       "Kind": "Level",
-      "Speed": "Slow"
+      "Speed": "Slow",
+      "Item": "Leader's Crest"
     }
   ],
   "Image": "bisharp.png",

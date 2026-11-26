@@ -34,7 +34,13 @@
     "Pounds": 33.0
   },
   "DexDescription": "It lives in swampy tropical rivers. It plays in the mud near the river banks. It keeps a constant bubble over each of its eyes which keep them clean and improve its vision under water.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Krokorok (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

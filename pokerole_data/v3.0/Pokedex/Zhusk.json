@@ -34,7 +34,13 @@
     "Pounds": 23.0
   },
   "DexDescription": "Zhusk are actually a collection of smaller individual Pokémon united by a common goal of wanderlust. In a pinch they can launch members of the colony at foes.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Maizemen",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

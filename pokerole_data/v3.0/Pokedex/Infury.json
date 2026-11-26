@@ -34,7 +34,13 @@
     "Pounds": 126.0
   },
   "DexDescription": "Legends surround Infury, it was thought that it would carry to the souls of evil people to torment eternal in the afterlife.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Flariny",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 60.0
   },
   "DexDescription": "Despite its predator like look, it is very friendly and affectionate. It's known to be a very lazy Pokémon, Most likely seen dozing somewhere in a sunbeam.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Cubzier",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

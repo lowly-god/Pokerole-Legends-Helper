@@ -36,46 +36,11 @@
   "DexDescription": "Ancient myths and legends remain alive to this day. It is said Kitakami is visited by a mischievous creature during the festival of masks. The creature appears playful & wears a mask as disguise to steal snacks.",
   "Evolutions": [
     {
-      "To": "Ogerpon (Wellspring Mask Form)",
+      "From": "Ogerpon",
       "Kind": "Transform",
-      "DisplayMethod": "Hold Wellspring Mask.",
-      "Item": "Wellspring Mask",
-      "Special": "Hold Wellspring Mask."
-    },
-    {
-      "To": "Ogerpon (Hearthflame Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Hearthflame Mask.",
-      "Item": "Hearthflame Mask",
-      "Special": "Hold Hearthflame Mask."
-    },
-    {
-      "To": "Ogerpon (Cornerstone Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Cornerstone Mask.",
-      "Item": "Cornerstone Mask",
-      "Special": "Hold Cornerstone Mask."
-    },
-    {
-      "From": "Ogerpon (Wellspring Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Teal Mask.",
+      "DisplayMethod": "Use Teal Mask.",
       "Item": "Teal Mask",
-      "Special": "Hold Teal Mask."
-    },
-    {
-      "From": "Ogerpon (Hearthflame Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Teal Mask.",
-      "Item": "Teal Mask",
-      "Special": "Hold Teal Mask."
-    },
-    {
-      "From": "Ogerpon (Cornerstone Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Teal Mask.",
-      "Item": "Teal Mask",
-      "Special": "Hold Teal Mask."
+      "Special": "Use Teal Mask."
     }
   ],
   "Image": "ogerpon-teal-mask-form.png",

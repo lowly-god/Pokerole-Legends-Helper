@@ -34,7 +34,13 @@
     "Pounds": 143.0
   },
   "DexDescription": "Dupedillo is great at digging, and its tough claws aid it in battle. It still is more likely to curl up then choose to fight most opponents though.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Bowllo",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

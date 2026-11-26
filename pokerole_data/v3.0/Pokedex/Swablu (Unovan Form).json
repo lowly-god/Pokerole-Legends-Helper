@@ -34,7 +34,13 @@
     "Pounds": 2.0
   },
   "DexDescription": "Swablu is known to create localized micro storms. It's soft downy feathers hold a strong ionic charge.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Altaria (Unovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

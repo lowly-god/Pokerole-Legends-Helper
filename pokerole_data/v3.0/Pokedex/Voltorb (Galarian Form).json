@@ -34,7 +34,13 @@
     "Pounds": 28.0
   },
   "DexDescription": "Highly dangerous and prone to exploding at random. If you see the wick like protrusion catch aflame, run! When it explodes it spreads its seeds.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Electrode (Galarian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

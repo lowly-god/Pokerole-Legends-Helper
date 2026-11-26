@@ -34,7 +34,13 @@
     "Pounds": 117.0
   },
   "DexDescription": "They can manipulate the dreams of people and Pokémon by tugging on the threads they hold. The silk they produce is known to induce slumber.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Spidream",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -7,7 +7,7 @@
   "Accuracy1": "Dexterity",
   "Accuracy2": "Brawl / Channel",
   "Target": "Foe",
-  "Effect": "If there is a Force Field on the Target's side of the field, destroy it.",
+  "Effect": "If a Force Field is in place on the Foe's side, destroy it.",
   "Description": "A shattering ram attack with a shadowy aura.",
   "_id": "shadow-break",
   "Attributes": {},

@@ -40,6 +40,11 @@
       "DisplayMethod": "Use Precious Stone.",
       "Kind": "Stone",
       "Item": "Precious Stone"
+    },
+    {
+      "From": "Roggenrola (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
     }
   ],
   "Image": "",

@@ -34,7 +34,19 @@
     "Pounds": 33.0
   },
   "DexDescription": "It looses ultrasonic waves by rubbing its wings together. Since a Vibrava's wings are still in the process of growing, it can only fly short distances.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Trapinch (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Flygon (Orrean Form)",
+      "DisplayMethod": "Use Amber Onyx.",
+      "Kind": "Stone",
+      "Item": "Amber Onyx"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

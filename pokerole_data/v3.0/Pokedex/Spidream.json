@@ -34,7 +34,13 @@
     "Pounds": 28.0
   },
   "DexDescription": "It is said that you will have sweet dreams if Spidream make their webs around your house. Research suggests that Spidream inspired the design of Dream Catchers.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Nightmarach",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

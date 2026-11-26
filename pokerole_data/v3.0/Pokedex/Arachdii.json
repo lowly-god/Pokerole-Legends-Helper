@@ -34,7 +34,13 @@
     "Pounds": 27.0
   },
   "DexDescription": "It burrows underground to sleep, when it senses vibrations nearby it emerges, leaping into the air and pouncing on its prey.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Arachdriia",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

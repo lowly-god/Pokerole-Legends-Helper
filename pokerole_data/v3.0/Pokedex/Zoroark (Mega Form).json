@@ -38,8 +38,8 @@
     {
       "From": "Zoroark",
       "Kind": "Mega",
-      "DisplayMethod": "Mega Evolution using (Hissuian) Zoroarkite.",
-      "Item": "(Hissuian) Zoroarkite"
+      "DisplayMethod": "Mega Evolution using Zoroarkite.",
+      "Item": "Zoroarkite"
     }
   ],
   "Image": "",
@@ -153,5 +153,5 @@
       "Name": "Shadow Tide"
     }
   ],
-  "MegaStone": "(Hissuian) Zoroarkite"
+  "MegaStone": "Zoroarkite"
 }

@@ -40,6 +40,11 @@
       "Kind": "Mega",
       "DisplayMethod": "Mega Evolution using Voodoomite.",
       "Item": "Voodoomite"
+    },
+    {
+      "From": "Voodoll",
+      "Kind": "Level",
+      "Speed": "Medium"
     }
   ],
   "Image": "",

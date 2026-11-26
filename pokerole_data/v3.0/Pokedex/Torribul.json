@@ -34,7 +34,13 @@
     "Pounds": 230.0
   },
   "DexDescription": "In ancient times this Pokémon was often used to guard people of importance or treasures. In close quarters combat it is unmatched.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Minomega",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 5.7
   },
   "DexDescription": "Ceremonial dolls possessed by the vengeful spirits they where once used to channel. They like to corrupt troubled children, encouraging them to inflict harm on others.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Voodoom",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

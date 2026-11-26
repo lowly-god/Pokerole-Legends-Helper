@@ -11113,7 +11113,7 @@
           "category": "Mega Stones"
         },
         {
-          "name": "Zorarkite",
+          "name": "Zoroarkite",
           "price": "70000",
           "effect": "",
           "category": "Mega Stones"
@@ -11861,6 +11861,12 @@
           "name": "Leftovers",
           "price": "10000",
           "effect": "Holder heals 1HP at the end of the Round",
+          "category": "General Items"
+        },
+        {
+          "name": "Leader's Crest",
+          "price": "8000",
+          "effect": "Evolves: Bisharp → Kingambit; Bisharp (Kalosian Form) → Lancieknight.",
           "category": "General Items"
         },
         {
@@ -18823,7 +18829,7 @@
           "category": "Mega Stones"
         },
         {
-          "name": "Zorarkite",
+          "name": "Zoroarkite",
           "price": "70000",
           "effect": "",
           "category": "Mega Stones"

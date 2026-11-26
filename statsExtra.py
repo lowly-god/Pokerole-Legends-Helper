@@ -500,7 +500,13 @@ def pokemon_progression_text(pokemon, version):
         if evo.get("To"):
             groups[f"{prefix}_to"].append((evo["To"], _progression_method(evo)))
         if evo.get("From"):
-            groups[f"{prefix}_from"].append((evo["From"], _progression_method(evo)))
+            source = evo["From"]
+            # Both Indeedee stat blocks share the same Mega form and stone.
+            # Display one species name while preserving the real source records.
+            if (prefix == "mega" and meta.get("Name") == "Indeedee (Mega Form)"
+                    and source in {"Indeedee (Male Form)", "Indeedee (Female Form)"}):
+                source = "Indeedee"
+            groups[f"{prefix}_from"].append((source, _progression_method(evo)))
 
     def collapse(rows):
         ordered = []

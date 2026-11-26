@@ -34,7 +34,13 @@
     "Pounds": 238.0
   },
   "DexDescription": "It hollows out icy caverns in the dunes and shorelines surrounding Ruskova. Raising colonies of Wimpod in the safety they provide.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Wimpod (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

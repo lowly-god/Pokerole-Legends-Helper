@@ -34,7 +34,13 @@
     "Pounds": 98.0
   },
   "DexDescription": "It is said that they use their lights to lure sailors overboard to a watery grave.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Chinchou (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 489.0
   },
   "DexDescription": "The ultimate hunter, it is a master of the cold skies. It is a noble Pokémon, and there are stories of ancient heroes riding them into battle.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Frigilett",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

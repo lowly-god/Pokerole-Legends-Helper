@@ -34,7 +34,15 @@
     "Pounds": 16.0
   },
   "DexDescription": "Knightot have heroic spirits, protecting all from raids. They craft their sword from iron ore. In modern times, Knightot helps locals with all sorts of odd tasks, albeit to varying degrees of success.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Calvictor",
+      "DisplayMethod": "Loyalty 5.",
+      "Kind": "Stat",
+      "Stat": "Loyalty",
+      "Value": 5
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 126.0
   },
   "DexDescription": "They can be found sleeping in large groups underwater, it is best not to wake them. If one is spotted, the coast guard enforce a strict cordon around the area until they can be safely Moved.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Drifloon (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

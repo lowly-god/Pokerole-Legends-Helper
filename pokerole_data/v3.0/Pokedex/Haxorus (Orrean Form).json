@@ -34,7 +34,13 @@
     "Pounds": 367.0
   },
   "DexDescription": "It is very strong, its tail and horns are made of a flint like material nearly as hard as steel. If they get chipped or Damaged they regrow very fast.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Fraxure (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

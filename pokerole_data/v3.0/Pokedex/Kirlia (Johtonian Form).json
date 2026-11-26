@@ -41,6 +41,18 @@
       "Kind": "Stone",
       "Item": "Brave Stone",
       "Gender": "Male"
+    },
+    {
+      "From": "Ralts (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Gardevoir (Johtonian Form)",
+      "DisplayMethod": "Female only. Use Shiny Stone.",
+      "Kind": "Stone",
+      "Item": "Shiny Stone",
+      "Gender": "Female"
     }
   ],
   "Image": "",

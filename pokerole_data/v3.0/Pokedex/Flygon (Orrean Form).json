@@ -34,7 +34,14 @@
     "Pounds": 190.0
   },
   "DexDescription": "The flapping of its wings sounds like singing. To prevent detection by enemies, it hides itself by flapping up a cloud of desert sand.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Vibrava (Orrean Form)",
+      "DisplayMethod": "Use Amber Onyx.",
+      "Kind": "Stone",
+      "Item": "Amber Onyx"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

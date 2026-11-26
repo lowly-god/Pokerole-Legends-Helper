@@ -34,7 +34,20 @@
     "Pounds": 318.0
   },
   "DexDescription": "The two halves brought together in union. It is unclear how such a creature exists.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Rixorra",
+      "Kind": "Transform",
+      "DisplayMethod": "Fuse with Nixuss while Rixorra is holding Yinchuo Shard and Nixuss is holding Yochuin Shard.",
+      "Special": "Fuse with Nixuss while Rixorra is holding Yinchuo Shard and Nixuss is holding Yochuin Shard."
+    },
+    {
+      "From": "Nixuss",
+      "Kind": "Transform",
+      "DisplayMethod": "Fuse with Rixorra while Nixuss is holding Yochuin Shard and Rixorra is holding Yinchuo Shard.",
+      "Special": "Fuse with Rixorra while Nixuss is holding Yochuin Shard and Rixorra is holding Yinchuo Shard."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

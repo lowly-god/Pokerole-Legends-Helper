@@ -34,7 +34,13 @@
     "Pounds": 13.0
   },
   "DexDescription": "In the forests where Haggerene live there are often strange phenomena such as natural barriers made of twisting thorns. The local populations of other forest dwelling Pokémon pay them tribute and in return Haggerene treats them when they are sick.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Hattrem (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

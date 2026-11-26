@@ -34,7 +34,18 @@
     "Pounds": 123.0
   },
   "DexDescription": "Gabite known for its agility, becoming even more formidable in Ruskova's icy terrain. It guards its glittering treasures fiercely and hunts with unmatched prowess, swiftly traversing both land and frozen wastes.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Gible (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    },
+    {
+      "To": "Garchomp (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

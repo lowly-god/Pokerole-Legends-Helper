@@ -34,7 +34,13 @@
     "Pounds": 41.0
   },
   "DexDescription": "It obsessively chips and sharpens the flint like protrusions that grow from its face. They grow at a very fast rate and if not chipped down can pose a threat to Axew's health.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Fraxure (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 77.0
   },
   "DexDescription": "Impidimp gather on the corner of roofs, leering and glaring at passers by. There have recently been a number of number of incidents in Neo Elysium, where they have thrown roof tiles at people they don’t like.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Morgrem (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

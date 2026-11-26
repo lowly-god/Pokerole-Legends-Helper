@@ -34,7 +34,21 @@
     "Pounds": 154.0
   },
   "DexDescription": "Its tactical knowledge has developed as it has grown. It is an expert at hand to hand combat. Many a castle has owed a successful defense to the Bisharp that fought alongside the soldiers.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Pawniard (Kalosian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Lancieknight",
+      "DisplayMethod": "Medium Evolution while holding Leader's Crest.",
+      "Kind": "Level",
+      "Speed": "Medium",
+      "Item": "Leader's Crest",
+      "Special": "Medium Evolution while holding Leader's Crest."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

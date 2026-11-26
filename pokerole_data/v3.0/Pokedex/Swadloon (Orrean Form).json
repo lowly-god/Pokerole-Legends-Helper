@@ -40,6 +40,11 @@
       "DisplayMethod": "Use Rune Stone.",
       "Kind": "Stone",
       "Item": "Rune Stone"
+    },
+    {
+      "From": "Sewaddle (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Fast"
     }
   ],
   "Image": "",

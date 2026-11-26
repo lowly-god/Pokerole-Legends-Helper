@@ -34,7 +34,15 @@
     "Pounds": 145.0
   },
   "DexDescription": "It is a vicious fighter and fiercely territorial. It has been known to clear out beaches during the evening when it begins to become active.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Cruskull",
+      "DisplayMethod": "Medium Evolution at night time or in Midnight Weather.",
+      "Kind": "Level",
+      "Speed": "Medium",
+      "Special": "Medium Evolution at night time or in Midnight Weather."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

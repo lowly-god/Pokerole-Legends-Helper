@@ -34,7 +34,13 @@
     "Pounds": 46.0
   },
   "DexDescription": "The many minds of the colony work in tandem, the older the colony the more minds they have. Some Mayzmen have been recorded at over 10ft tall.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Zhusk",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

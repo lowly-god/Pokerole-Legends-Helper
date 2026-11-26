@@ -34,7 +34,13 @@
     "Pounds": 167.0
   },
   "DexDescription": "It carves out large underground tunnel systems it uses as nests and larders for its captured food.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Arachdii",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,18 @@
     "Pounds": 364.0
   },
   "DexDescription": "An ancient myth states that a hero fought Hydrench and managed to cut off its head, but he was then struck down and killed by it when it grew two more.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Tydra",
+      "Kind": "Level",
+      "Speed": "Slow"
+    },
+    {
+      "To": "Hydroon",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

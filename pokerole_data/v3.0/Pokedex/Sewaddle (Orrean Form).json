@@ -34,7 +34,13 @@
     "Pounds": 6.0
   },
   "DexDescription": "Driven into a corner by increasing urbanisation, this Sewaddle started turning its leaves into shapes resembling more of a skull to scare off any unwanted predators.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Swadloon (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Fast"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

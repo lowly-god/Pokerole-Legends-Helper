@@ -34,7 +34,13 @@
     "Pounds": 216.0
   },
   "DexDescription": "It is the monarch of its patch of estuary. It lounges on the banks sunning itself. Smaller Pokémon try to keep on its good side by bringing it food and trinkets.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Krokorok (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

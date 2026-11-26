@@ -34,7 +34,15 @@
     "Pounds": 38.0
   },
   "DexDescription": "It's visage has often been a cause of fright among travellers to distant shores. Despite its crab like appearance it tends to prefer to live above the tide line, it has been known to climb coconut trees.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Crabramuerte",
+      "DisplayMethod": "Medium Evolution at night time or in Midnight Weather.",
+      "Kind": "Level",
+      "Speed": "Medium",
+      "Special": "Medium Evolution at night time or in Midnight Weather."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

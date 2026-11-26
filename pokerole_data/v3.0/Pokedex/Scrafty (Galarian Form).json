@@ -34,7 +34,13 @@
     "Pounds": 66.0
   },
   "DexDescription": "It tends to boss around those it considers its underlings. When it fights it holds its fist like a true pugilist.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Scraggy (Galarian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

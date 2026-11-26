@@ -43,8 +43,8 @@
     {
       "To": "Zoroark (Mega Form)",
       "Kind": "Mega",
-      "DisplayMethod": "Mega Evolution using (Hissuian) Zoroarkite.",
-      "Item": "(Hissuian) Zoroarkite"
+      "DisplayMethod": "Mega Evolution using Zoroarkite.",
+      "Item": "Zoroarkite"
     }
   ],
   "Image": "zoroark.png",

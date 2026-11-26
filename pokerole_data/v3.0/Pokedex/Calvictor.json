@@ -34,7 +34,15 @@
     "Pounds": 22.5
   },
   "DexDescription": "Armies often used to have Calvictor on their side when entering battle. Their sword and shield combo is a threat to any opponent. They willingly serve as sentinels for Ruskovan Villages and are frequently seen partnered with local law enforcement.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Knightot",
+      "DisplayMethod": "Loyalty 5.",
+      "Kind": "Stat",
+      "Stat": "Loyalty",
+      "Value": 5
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 42.0
   },
   "DexDescription": "Flariny where originally thought to be demons in ancient times. They congregate around those with darkness in their hearts, finding small ways to punish them.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Infury",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

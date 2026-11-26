@@ -34,7 +34,13 @@
     "Pounds": 7.0
   },
   "DexDescription": "It burbles and hums to itself, while bobbing atop the waves. Water that Hatenna is found in is often said to be the purest in the world.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Hattrem (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,13 @@
     "Pounds": 46.0
   },
   "DexDescription": "Where there was once ocean, now there is desert. Carvanha still swims through its home, now sand dunes as if they where waves.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Sharpedo (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

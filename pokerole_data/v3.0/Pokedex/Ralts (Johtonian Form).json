@@ -34,7 +34,13 @@
     "Pounds": 14.0
   },
   "DexDescription": "The Johtonian form of Ralts lives in oceanic caves. It's shell like helmet slips down over its eyes often.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Kirlia (Johtonian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

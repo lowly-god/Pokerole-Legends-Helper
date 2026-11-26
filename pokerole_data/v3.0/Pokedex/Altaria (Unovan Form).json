@@ -34,7 +34,13 @@
     "Pounds": 45.0
   },
   "DexDescription": "Altaria make their homes in high peaks and take to the sky during storms.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Swablu (Unovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

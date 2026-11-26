@@ -34,7 +34,18 @@
     "Pounds": 26.0
   },
   "DexDescription": "It’s singing voice has improved greatly after evolution. The melodies it creates are very soothing.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Hatenna (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Hatterene (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

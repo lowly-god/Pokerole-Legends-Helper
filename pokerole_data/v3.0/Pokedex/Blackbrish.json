@@ -34,7 +34,15 @@
     "Pounds": 331.0
   },
   "DexDescription": "It stays with its parents for a long time, while its glass like body slowly toughens. They communicate through a complex series of ink sprays.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Orcquill",
+      "DisplayMethod": "Happiness 4.",
+      "Kind": "Stat",
+      "Stat": "Happiness",
+      "Value": 4
+    }
+  ],
   "Image": "",
   "Moves": [
     {

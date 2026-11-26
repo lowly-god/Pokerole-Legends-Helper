@@ -34,7 +34,13 @@
     "Pounds": 39.0
   },
   "DexDescription": "It is made from compressed rock, though its core is roiling molten magma.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Boldore (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

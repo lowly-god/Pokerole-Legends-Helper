@@ -34,7 +34,13 @@
     "Pounds": 22.0
   },
   "DexDescription": "Though it is small it has a huge superiority complex. Often refusing to fight opponents it deems unworthy of its skills.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Bisharp (Kalosian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

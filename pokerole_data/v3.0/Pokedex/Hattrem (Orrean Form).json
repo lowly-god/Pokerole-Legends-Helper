@@ -34,7 +34,18 @@
     "Pounds": 10.0
   },
   "DexDescription": "Hattrem is a talented healer, and adept with its mystical powers. It tends to the dark forests it calls home.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Hatenna (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Haggerene",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -36,10 +36,6 @@
   "DexDescription": "Alert to all international authorities! There’s been a (White Noise) serious breach of security! This is an emergency! Close the port-(White Noise). NOW! (White Noise).",
   "Evolutions": [
     {
-      "From": "Necrozma",
-      "Kind": "Special"
-    },
-    {
       "From": "Necrozma (Dawn Wings Form)",
       "Kind": "Transform",
       "DisplayMethod": "Mega Evolution using Ultranecrozium-Z.",

@@ -40,6 +40,11 @@
       "DisplayMethod": "Use Fire Stone.",
       "Kind": "Stone",
       "Item": "Fire Stone"
+    },
+    {
+      "From": "Elekid (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
     }
   ],
   "Image": "",

@@ -34,7 +34,13 @@
     "Pounds": 42.0
   },
   "DexDescription": "Using their chain like appendages Drifloon attach themselves to the sea floor. Hitting the spikes on their bodies will cause them to often explode. Overnight it reconstructs its body.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Drifblim (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

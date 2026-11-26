@@ -34,7 +34,13 @@
     "Pounds": 28.0
   },
   "DexDescription": "It often trips on its tails. It has a jovial nature but is always happy to throw down if it needs too.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Scrafty (Galarian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -34,7 +34,14 @@
     "Pounds": 318.0
   },
   "DexDescription": "One half of the Luck duo. Legend states that it helped an ancient hero in her time of need. Blessing her forces with the luck they needed to succeed.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Gixurra",
+      "Kind": "Transform",
+      "DisplayMethod": "Fuse with Nixuss while Rixorra is holding Yinchuo Shard and Nixuss is holding Yochuin Shard.",
+      "Special": "Fuse with Nixuss while Rixorra is holding Yinchuo Shard and Nixuss is holding Yochuin Shard."
+    }
+  ],
   "Image": "",
   "Moves": [
     {

@@ -7,10 +7,14 @@
   "Accuracy1": "Dexterity",
   "Accuracy2": "Brawl / Aura",
   "Target": "Foe",
-  "Effect": "High Critical.",
+  "Effect": "Cutter Move. Wind Move. High Critical.",
   "Description": "A wicked blade of air is formed using a shadowy aura.",
   "_id": "shadow-blast",
-  "Attributes": {},
+  "Attributes": {
+    "CutterMove": true,
+    "WindMove": true,
+    "HighCritical": true
+  },
   "AddedEffects": {},
   "Category": "Physical"
 }

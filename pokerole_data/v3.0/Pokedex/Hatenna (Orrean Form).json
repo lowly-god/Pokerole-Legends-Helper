@@ -34,7 +34,13 @@
     "Pounds": 7.0
   },
   "DexDescription": "Hatenna learns from its extended family or coven. It is cheeky and vindictive, and often feuds with Impidimp.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Hattrem (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

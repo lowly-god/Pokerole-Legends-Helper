@@ -34,7 +34,13 @@
     "Pounds": 33.0
   },
   "DexDescription": "It makes a conical pit in desert sand and lies in wait at the bottom for prey to come tumbling down.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Vibrava (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

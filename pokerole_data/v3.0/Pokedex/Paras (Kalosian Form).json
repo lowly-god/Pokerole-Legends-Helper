@@ -34,7 +34,13 @@
     "Pounds": 12.0
   },
   "DexDescription": "The strange glowing mushrooms that call this Pokémon home, have imbued it with psionic power. The symbiotic relationship between the parasite and the host is a strange one. From the time it hatches Paras is always infected.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Parasect (Kalosian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

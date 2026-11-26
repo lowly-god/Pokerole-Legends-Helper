@@ -36,18 +36,11 @@
   "DexDescription": "Ancient myths and legends remain alive to this day. It is said Kitakami is visited by a treacherous creature during the festival of masks. The creature appears serene but it calls upon rain that ruins the festivities.",
   "Evolutions": [
     {
-      "From": "Ogerpon (Teal Mask Form)",
+      "From": "Ogerpon",
       "Kind": "Transform",
-      "DisplayMethod": "Hold Wellspring Mask.",
+      "DisplayMethod": "Use Wellspring Mask.",
       "Item": "Wellspring Mask",
-      "Special": "Hold Wellspring Mask."
-    },
-    {
-      "To": "Ogerpon (Teal Mask Form)",
-      "Kind": "Transform",
-      "DisplayMethod": "Hold Teal Mask.",
-      "Item": "Teal Mask",
-      "Special": "Hold Teal Mask."
+      "Special": "Use Wellspring Mask."
     }
   ],
   "Image": "ogerpon-wellspring-mask-form.png",

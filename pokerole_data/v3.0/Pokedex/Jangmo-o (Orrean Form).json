@@ -34,7 +34,13 @@
     "Pounds": 65.0
   },
   "DexDescription": "Their fangs are laced with a toxin that is not very powerful, but it is enough to slow prey down and disorient them for it to catch up to them. Many joke that this toxin is connected to their mean personality.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Hakamo-o (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

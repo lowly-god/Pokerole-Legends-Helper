@@ -34,7 +34,13 @@
     "Pounds": 93.0
   },
   "DexDescription": "It freezes ice like claws on its huge ears. It uses these for excavation and fighting.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Bunnelby (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

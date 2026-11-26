@@ -34,7 +34,13 @@
     "Pounds": 26.0
   },
   "DexDescription": "It hides out around frozen lakes and the icy shores of the Ruskovan coast. Stealing scraps from fisherman.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Golisopod (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

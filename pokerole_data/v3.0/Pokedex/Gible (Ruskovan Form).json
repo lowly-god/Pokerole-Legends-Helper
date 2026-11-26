@@ -34,7 +34,13 @@
     "Pounds": 45.0
   },
   "DexDescription": "This variant of Gible thrives in the snow-covered landscape of Ruskova. It effortlessly glides through deep snow, as if navigating icy waters. Beware its fierce nature and powerful jaws.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Gabite (Ruskovan Form)",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

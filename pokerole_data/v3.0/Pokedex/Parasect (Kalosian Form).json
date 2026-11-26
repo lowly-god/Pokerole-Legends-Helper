@@ -40,6 +40,11 @@
       "Kind": "Mega",
       "DisplayMethod": "Mega Evolution using Parasectite.",
       "Item": "Parasectite"
+    },
+    {
+      "From": "Paras (Kalosian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
     }
   ],
   "Image": "",

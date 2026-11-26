@@ -34,7 +34,13 @@
     "Pounds": 26.0
   },
   "DexDescription": "It uses its strange baleful lights to lure prey, it lives in the deep ocean where no natural light reaches.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Lanturn (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

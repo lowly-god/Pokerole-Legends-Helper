@@ -34,7 +34,13 @@
     "Pounds": 133.0
   },
   "DexDescription": "Legend has it that when Noctowl takes flight in the evening, causing night to fall over the land, trailing from its tail feathers.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Hoothoot (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

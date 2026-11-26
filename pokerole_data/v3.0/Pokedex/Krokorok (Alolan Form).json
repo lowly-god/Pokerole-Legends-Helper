@@ -34,7 +34,18 @@
     "Pounds": 73.0
   },
   "DexDescription": "Its murky coloration helps it blend into the waters and river banks of its home.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Sandile (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Krookodile (Alolan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

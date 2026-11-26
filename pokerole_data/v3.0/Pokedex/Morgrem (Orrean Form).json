@@ -34,7 +34,18 @@
     "Pounds": 132.0
   },
   "DexDescription": "They prefer to make their home on older buildings, where they can blend in better with the masonry. They hunt bird Pokémon and vermin.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Impidimp (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    },
+    {
+      "To": "Grimmgoyle",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

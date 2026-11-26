@@ -34,7 +34,13 @@
     "Pounds": 146.0
   },
   "DexDescription": "It has a short fuse in both senses of the phrase. They are often employed during sieges by careful saboteurs. Though often this ends up being more detrimental to those using them than the enemy.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Voltorb (Galarian Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

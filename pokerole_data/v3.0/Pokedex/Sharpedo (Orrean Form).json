@@ -34,7 +34,13 @@
     "Pounds": 391.0
   },
   "DexDescription": "It's glowing baleful red eyes are often the last thing an unweary traveller in the desert sees after feeling the sands rumble beneath them.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Carvanha (Orrean Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

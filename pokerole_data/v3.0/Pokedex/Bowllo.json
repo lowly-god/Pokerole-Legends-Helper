@@ -34,7 +34,13 @@
     "Pounds": 83.0
   },
   "DexDescription": "Bowllo is often mistaken for a ball when it curls up on the ground. It's typically found in desert and scrubland areas.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Dupedillo",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

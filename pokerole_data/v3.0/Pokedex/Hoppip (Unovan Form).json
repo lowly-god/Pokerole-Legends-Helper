@@ -34,7 +34,13 @@
     "Pounds": 1.0
   },
   "DexDescription": "It is known to produce a strange powder from the leaves on its head that cause sleep.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "To": "Skiploom (Unovan Form)",
+      "Kind": "Level",
+      "Speed": "Medium"
+    }
+  ],
   "Image": "",
   "Moves": [
     {

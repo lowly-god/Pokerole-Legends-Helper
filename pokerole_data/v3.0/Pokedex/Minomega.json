@@ -34,7 +34,13 @@
     "Pounds": 288.0
   },
   "DexDescription": "Myths surrounded Minomega, one such myth details a labyrinth guarded by this Pokémon, a hero is said to have used thread find his way to the treasure at the heart of the maze.",
-  "Evolutions": [],
+  "Evolutions": [
+    {
+      "From": "Torribul",
+      "Kind": "Level",
+      "Speed": "Slow"
+    }
+  ],
   "Image": "",
   "Moves": [
     {
