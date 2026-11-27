@@ -1,6 +1,7 @@
 import json
 import re
 import time
+from threading import Lock
 from pathlib import Path
 
 import requests
@@ -14,6 +15,7 @@ CACHE_FILE = Path("machine_learnsets_cache_v3.json")
 CACHE_MAX_AGE = 7 * 24 * 60 * 60
 
 _loaded = None
+_load_lock = Lock()
 
 
 # Last core-series generation in which each move was actually an HM.
@@ -324,6 +326,13 @@ def _save_cache(data):
 
 
 def _get_data():
+    # Multiple Discord lookups may now run in worker threads. Only one should
+    # initialise the shared cache or download/write Showdown data at a time.
+    with _load_lock:
+        return _get_data_locked()
+
+
+def _get_data_locked():
     global _loaded
     if _loaded is not None:
         return _loaded
@@ -475,8 +484,7 @@ def _move_name_map():
     return result
 
 
-def _display_names(move_ids):
-    move_names = _move_name_map()
+def _display_names(move_ids, move_names):
     names = [
         move_names[move_id]
         for move_id in move_ids
@@ -493,6 +501,9 @@ def get_machine_moves(pokemon):
     Unmarked Pokémon keep the existing dynamic canonical + authored behavior.
     """
     record = _load_current_pokedex_record(pokemon)
+    # Read the current Moves directory once per lookup rather than once for
+    # each acquisition pool. Keep live authored data (no persistent index).
+    move_names = _move_name_map()
 
     # Exact curated override used by the campaign move-pool document.
     if record and record.get("AuthoritativeMachinePools"):
@@ -520,10 +531,10 @@ def get_machine_moves(pokemon):
 
         return {
             "generation": None,
-            "tm": _display_names(teachable_ids),
+            "tm": _display_names(teachable_ids, move_names),
             "tr": [],
             "tutor": [],
-            "hm": _display_names(hm_ids),
+            "hm": _display_names(hm_ids, move_names),
         }
 
     data = _get_data()
@@ -626,10 +637,10 @@ def get_machine_moves(pokemon):
 
     return {
         "generation": latest_machine_gen,
-        "tm": _display_names(tm_ids),
-        "tr": _display_names(tr_ids),
-        "tutor": _display_names(tutor_ids),
-        "hm": _display_names(hm_ids),
+        "tm": _display_names(tm_ids, move_names),
+        "tr": _display_names(tr_ids, move_names),
+        "tutor": _display_names(tutor_ids, move_names),
+        "hm": _display_names(hm_ids, move_names),
     }
 
 

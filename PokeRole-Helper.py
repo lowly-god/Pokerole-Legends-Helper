@@ -1520,18 +1520,24 @@ def machine_item_view(itemname: str, version: str):
         await interaction.response.send_message(await move_backend(move_name, version=version))
 
     async def on_teachable_to(interaction):
-        # Shadow machines do not use a fixed species compatibility list.
-        if get_move_type(move_name).casefold() == 'shadow':
-            await interaction.response.send_message(
-                f'**{move_name} - {machine_kind} — Teachable To**\n'
-                "Any Shadow Pokémon, at the Storyteller's discretion"
-            )
-            return
+        # This lookup can read the entire Pokédex and refresh the web cache.
+        await interaction.response.defer(thinking=True)
+        try:
+            # Shadow machines do not use a fixed species compatibility list.
+            if (await asyncio.to_thread(get_move_type, move_name)).casefold() == 'shadow':
+                await interaction.followup.send(
+                    f'**{move_name} - {machine_kind} — Teachable To**\n'
+                    "Any Shadow Pokémon, at the Storyteller's discretion"
+                )
+                return
 
-        learners = get_teachable_pokemon(move_name, machine_kind)
-        chunks = _teachable_to_chunks(move_name, machine_kind, learners)
-        await interaction.response.send_message(chunks[0])
-        for chunk in chunks[1:]:
+            learners = await asyncio.to_thread(get_teachable_pokemon, move_name, machine_kind)
+            chunks = _teachable_to_chunks(move_name, machine_kind, learners)
+        except Exception:
+            traceback.print_exc()
+            await interaction.followup.send('Could not load compatible Pokémon. Please try again.')
+            return
+        for chunk in chunks:
             await interaction.followup.send(chunk)
 
     view_move.callback = on_view_move
@@ -1990,16 +1996,34 @@ async def pkmn_stat_msg_helper(pokemon, found, version: str):
     )
 
     async def on_move_button(inter):
-        moves = await pkmnlearnshelper(pokemon, version=version)
-
-        output = f'__{pokemon.title()}__\n'
-        for x in moves.keys():
-            output += f'**{x}**\n' + '  |  '.join(moves[x]) + '\n'
-        output += _machine_moves_text(pokemon)
-
+        # Acknowledge the click before loading learnsets. Disable the button
+        # immediately, as on success, to avoid repeated concurrent lookups.
+        if b_moves.disabled:
+            await inter.response.defer()
+            return
         b_moves.disabled = True
         await inter.response.edit_message(view=buttons)
-        for chunk in _split_pokelearns_text(output):
+
+        try:
+            moves = await pkmnlearnshelper(pokemon, version=version)
+            output = f'__{pokemon.title()}__\n'
+            for x in moves.keys():
+                output += f'**{x}**\n' + '  |  '.join(moves[x]) + '\n'
+            # The machine lookup reads many files and may fetch Showdown data.
+            output += await asyncio.to_thread(_machine_moves_text, pokemon)
+            chunks = _split_pokelearns_text(output)
+        except Exception:
+            traceback.print_exc()
+            b_moves.disabled = False
+            if not buttons.is_finished():
+                await inter.edit_original_response(view=buttons)
+            await inter.followup.send(
+                f'Could not load moves for {pokemon}. Please try again.',
+                ephemeral=True,
+            )
+            return
+
+        for chunk in chunks:
             await inter.followup.send(chunk)
 
     b_moves.callback = on_move_button
@@ -2058,18 +2082,22 @@ async def pkmn_search_stats(ctx, *, pokemon: pkmn_cap):
 @app_commands.describe(pokemon="Which Pokémon?")
 @app_commands.autocomplete(pokemon=pokemon_autocomplete)
 async def pkmn_search_stats_slash(inter, *, pokemon: str):
+    await inter.response.defer()
     pokemon = pkmn_cap(pokemon)
     guild = await getGuilds(inter)
     version = version_converter[pokebotsettings[guild][11]]
     try:
         found = (await pkmnstatshelper(pokemon, version=version))[:]
-    except:
+    except KeyError:
         pokemon = lookup_poke(pokemon)
-        found = (await pkmnstatshelper(pokemon, version=version))[:]
+        try:
+            found = (await pkmnstatshelper(pokemon, version=version))[:]
+        except KeyError:
+            await inter.edit_original_response(content=f'{pokemon} was not found in the Pokémon list.')
+            return
     output, buttons = await pkmn_stat_msg_helper(pokemon, found, version=version)
 
-    await inter.response.send_message(output, view=buttons)
-    buttons.message = await inter.original_response()
+    buttons.message = await inter.edit_original_response(content=output, view=buttons)
 
 
 SLASH_COMMANDS.append(pkmn_search_stats_slash)
@@ -2234,7 +2262,7 @@ async def pkmn_search_learns(ctx, *, pokemon: pkmn_cap):
 
         for x in moves.keys():
             output += f'**{x}**\n' + '  |  '.join(moves[x]) + '\n'
-        output += _machine_moves_text(pokemon)
+        output += await asyncio.to_thread(_machine_moves_text, pokemon)
 
         for chunk in _split_pokelearns_text(output):
             await ctx.send(chunk)
