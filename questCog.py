@@ -1,3 +1,4 @@
+import asyncio
 from discord.ext import commands
 from discord import app_commands
 from discord.app_commands import Choice
@@ -195,11 +196,12 @@ class Quests(commands.Cog):
         clients = [x.strip() for x in pokemon.split(',') if x.strip()]
         price = prices[ranks.index(rank)]
         msg = ''
+        selected_clients = []
 
-        for _ in range(number):
-            if not clients:
-                poke = self.get_poke(rank)
-            else:
+        # Explicit names are validated first to preserve private error messages.
+        # Random quests can acknowledge before even selecting their clients.
+        if clients:
+            for _ in range(number):
                 poke = random.choice(clients)
                 direct = self.db.custom_query(
                     'SELECT name FROM pkmnStats WHERE lower(name)=lower(?)',
@@ -220,7 +222,12 @@ class Quests(commands.Cog):
                             f'`{poke}` was not recognized as a Pokémon.', ephemeral=True
                         )
                         return
+                selected_clients.append(poke)
 
+        await inter.response.defer()
+        for index in range(number):
+            await asyncio.sleep(0)
+            poke = selected_clients[index] if clients else self.get_poke(rank)
             msg += '\n' + self.quest_output(False, poke, rank, (price, price)) + '\n'
 
         await self.bot.big_msg(inter, msg)

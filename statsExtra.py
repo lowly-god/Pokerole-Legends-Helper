@@ -74,8 +74,8 @@ TYPE_IMMUNE = {
 }
 
 
-def _load_pokemon_meta(version):
-    if version in _pokemon_meta_cache:
+def _load_pokemon_meta(version, *, refresh=False):
+    if not refresh and version in _pokemon_meta_cache:
         return _pokemon_meta_cache[version]
 
     result = {}
@@ -104,6 +104,11 @@ def _load_pokemon_meta(version):
 
     _pokemon_meta_cache[version] = result
     return result
+
+
+def preload_pokemon_metadata(version='v3.0', *, refresh=False):
+    """Warm the stats metadata cache at startup or after an owner data reload."""
+    _load_pokemon_meta(version, refresh=refresh)
 
 
 def _number_text(value):

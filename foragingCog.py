@@ -276,14 +276,19 @@ class ForagingResultView(discord.ui.View):
             )
             return
 
-        modifier = int(self.luck_select.values[0])
-        base, total = calculate_rare_luck_check(modifier)
+        if self.luck_select.disabled:
+            await interaction.response.send_message("This Luck Check has already been rolled.", ephemeral=True)
+            return
 
+        modifier = int(self.luck_select.values[0])
         self.luck_select.disabled = True
         try:
-            await interaction.message.edit(view=self)
+            # Acknowledge and disable the dropdown in a single Discord request.
+            await interaction.response.edit_message(view=self)
         except Exception:
-            pass
+            self.luck_select.disabled = False
+            raise
+        base, total = calculate_rare_luck_check(modifier)
 
         lines = [
             "## 🍀 Rare Item Luck Check",
@@ -298,9 +303,9 @@ class ForagingResultView(discord.ui.View):
 
         result_view = ForagingResultView(self.cog, finds) if finds else None
         if result_view and result_view.children:
-            await interaction.response.send_message("\n".join(lines), view=result_view, ephemeral=False)
+            await interaction.followup.send("\n".join(lines), view=result_view, ephemeral=False)
         else:
-            await interaction.response.send_message("\n".join(lines), ephemeral=False)
+            await interaction.followup.send("\n".join(lines), ephemeral=False)
 
 
 class Foraging(commands.Cog):

@@ -37,6 +37,24 @@ def create_connection(file):
         print(e)
     return connection
 
+def quick_read_query(query, params=()):
+    """Short read-only query on a connection owned by the calling worker."""
+    uri = Path(db_file_v3).resolve().as_uri() + '?mode=ro'
+    connection = sqlite3.connect(uri, uri=True, timeout=0.5)
+    try:
+        return connection.execute(query, params).fetchall()
+    finally:
+        connection.close()
+
+
+def autocomplete_query(query, params=()):
+    try:
+        return quick_read_query(query, params)
+    except sqlite3.OperationalError as exc:
+        print(f'Autocomplete query unavailable: {exc}')
+        return []
+
+
 def get_generation(number : str) -> int:
     if 'A' in number or 'B' in number: #Alolan or Beast
         return 7

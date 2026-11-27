@@ -1,3 +1,4 @@
+import asyncio
 import itertools
 import json
 import random
@@ -770,9 +771,10 @@ class HumanNPCCog(commands.Cog):
             await interaction.response.send_message("Invalid rank.", ephemeral=True)
             return
 
-        text = self._encounter_text(data, rank)
+        await interaction.response.defer()
+        text = await asyncio.to_thread(self._encounter_text, data, rank)
         chunks = split_chunks(text)
-        await interaction.response.send_message(chunks[0])
+        await interaction.edit_original_response(content=chunks[0])
         for chunk in chunks[1:]:
             await interaction.followup.send(chunk)
 

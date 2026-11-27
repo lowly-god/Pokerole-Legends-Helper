@@ -1,3 +1,4 @@
+import asyncio
 import json
 import random
 import re
@@ -348,10 +349,10 @@ class ShopCog(commands.Cog):
     async def send_embeds(self, interaction, embeds, intro=None):
         batches = self._embed_batches(embeds)
         if not batches:
-            await interaction.response.send_message(content=intro or "No stock found.")
+            await interaction.edit_original_response(content=intro or "No stock found.")
             return
 
-        await interaction.response.send_message(content=intro, embeds=batches[0])
+        await interaction.edit_original_response(content=intro, embeds=batches[0])
         for batch in batches[1:]:
             await interaction.followup.send(embeds=batch)
 
@@ -370,7 +371,8 @@ class ShopCog(commands.Cog):
         if shop not in self.shops:
             await interaction.response.send_message("Shop not found.", ephemeral=True)
             return
-        embeds = self.embeds_for_shop(shop, display_all_stock=display_all_stock)
+        await interaction.response.defer()
+        embeds = await asyncio.to_thread(self.embeds_for_shop, shop, display_all_stock=display_all_stock)
         await self.send_embeds(interaction, embeds)
 
     @app_commands.command(name="roll_shop", description="Roll 1D10 on the shop table and display stock for the rolled shop")
@@ -386,9 +388,10 @@ class ShopCog(commands.Cog):
             await interaction.response.send_message(embed=embed)
             return
 
+        await interaction.response.defer()
         all_embeds = []
         for shop_name in result:
-            all_embeds.extend(self.embeds_for_shop(shop_name))
+            all_embeds.extend(await asyncio.to_thread(self.embeds_for_shop, shop_name))
 
         intro = f"🎲 **Shop Roll: {roll}** — " + " + ".join(result)
         await self.send_embeds(interaction, all_embeds, intro=intro)

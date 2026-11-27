@@ -1,4 +1,5 @@
 import asyncio
+import sqlite3
 import csv
 import json
 import os
@@ -25,8 +26,8 @@ import requests
 from numpy.random import choice
 from bisect import bisect
 
-from dbhelper import Database
-from statsExtra import pokemon_extra_stats_text, pokemon_progression_text, pokemon_additional_hidden_abilities, pokemon_pokedex_text
+from dbhelper import Database, autocomplete_query, quick_read_query
+from statsExtra import preload_pokemon_metadata, pokemon_extra_stats_text, pokemon_progression_text, pokemon_additional_hidden_abilities, pokemon_pokedex_text
 from machineLearnsets import machine_moves_section, get_teachable_pokemon, get_move_type
 
 # for my testing environment
@@ -304,6 +305,8 @@ async def on_ready():
 
     ensure_roll_luck_check_help_entry()
     database = Database()
+    # Warm the JSON metadata off the gateway/event-loop thread.
+    await asyncio.to_thread(preload_pokemon_metadata)
 
     print(f'{bot.user} has connected to Discord!')
     print(f'Servers: {len(bot.guilds)}')
@@ -740,43 +743,40 @@ async def send_big_msg(ctx, arg: str, codify: bool = False, view: ui.View = None
 
 
 async def send_big_slash_msg(inter, arg: str, codify: bool = False, offset: int = 0, view: ui.View = None):
-    if not view:
-        # discord likes an empty dict more than None on an initial message
+    """Send long output, completing a deferred response before followups."""
+    if view is None:
         view = ui.View()
-    arg += '\n'
-    which = True
     if codify:
-        arg = arg.replace('`', '')  # remove all backticks since they're irrelevant
-        arg = arg.replace('*__', '-')
-        arg = arg.replace('__', '')
-        arg = arg.replace('*', '')
-    while arg != '' and arg != []:
-        try:
-            last_newline = arg.rindex('\n', 5, 1990)
-        except:
-            last_newline = 1990
-        if codify:
-            msg = f'```{arg[offset:last_newline]}```'
+        arg = arg.replace('`', '').replace('*__', '-').replace('__', '').replace('*', '')
+    arg = arg[offset:].rstrip('\n')
+    chunks = []
+    while len(arg) > 1989:
+        cut = arg.rfind('\n', 5, 1990)
+        if cut == -1:
+            cut = 1989
+            chunks.append(arg[:cut])
+            arg = arg[cut:]  # Do not drop a character on a hard split.
         else:
-            msg = arg[offset:last_newline]
-        next_arg = arg[last_newline + 1:]
-        if len(next_arg) != 0:
-            if which:
-                await inter.response.send_message(msg)
-                which = not which
-                offset = 0
-            else:
-                await inter.followup.send(msg)
-        else:
-            if which:
-                await inter.response.send_message(msg, view=view)
+            chunks.append(arg[:cut])
+            arg = arg[cut + 1:]
+    if arg or not chunks:
+        chunks.append(arg or 'Nothing found.')
+    for index, chunk in enumerate(chunks):
+        msg = f'```{chunk}```' if codify else chunk
+        final = index == len(chunks) - 1
+        kwargs = {'view': view} if final else {}
+        if index == 0 and not inter.response.is_done():
+            await inter.response.send_message(msg, **kwargs)
+            if final:
                 view.message = await inter.original_response()
-                which = not which
-                offset = 0
-            else:
-                view.message = await inter.followup.send(msg, view=view)
-        # plus 1 to go over the '\n'
-        arg = next_arg
+        elif index == 0 and inter.response.type == discord.InteractionResponseType.deferred_channel_message:
+            message = await inter.edit_original_response(content=msg, **kwargs)
+            if final:
+                view.message = message
+        else:
+            message = await inter.followup.send(msg, wait=True, **kwargs)
+            if final:
+                view.message = message
 
 
 async def getGuilds(ctx):
@@ -966,6 +966,7 @@ async def reloadLists(ctx):
     # silently undo local patches. Rebuild only the v3
     # SQLite cache from the v3 JSON bundled with this bot.
     database.reloadLists("v3.0")
+    await asyncio.to_thread(preload_pokemon_metadata, refresh=True)
 
     for cog in cogs:
         await bot.load_extension(cog)
@@ -1089,38 +1090,25 @@ async def move_autocomplete(
         current: str
 ) -> List[Choice[str]]:
     if len(current) < 2:
-        return {}
-    else:
-        guild = await getGuilds(interaction)
-        version = version_converter[pokebotsettings[guild][11]]
-        query = f'SELECT name FROM pkmnMoves WHERE lower(name) LIKE "%{current}%"' \
-                f' LIMIT 25'
-        result = [x[0] for x in database.custom_query(query, version=version)]
+        return []
+    query = 'SELECT name FROM pkmnMoves WHERE lower(name) LIKE ? LIMIT 25'
+    rows = await asyncio.to_thread(autocomplete_query, query, (f'%{current}%',))
+    result = [row[0] for row in rows]
+    return [app_commands.Choice(name=name, value=name) for name in result]
 
-        return [
-            app_commands.Choice(name=m_list, value=m_list)
-            for m_list in result
-        ]
 
 async def item_autocomplete(
         interaction: discord.Interaction,
         current: str
 ) -> List[Choice[str]]:
     if len(current) < 2:
-        return {}
-    else:
-        guild = await getGuilds(interaction)
-        version = version_converter[pokebotsettings[guild][11]]
-        query = f'SELECT name FROM pkmnItems WHERE lower(name) LIKE "%{current}%"' \
-                f' LIMIT 75'
-        result = [
-            x[0] for x in database.custom_query(query, version=version)
-            if x[0].casefold() not in MOVED_ITEM_LOOKUP_NAMES
-        ][:25]
-        return [
-            app_commands.Choice(name=m_list, value=m_list)
-            for m_list in result
-        ]
+        return []
+    query = 'SELECT name FROM pkmnItems WHERE lower(name) LIKE ? LIMIT 75'
+    rows = await asyncio.to_thread(autocomplete_query, query, (f'%{current}%',))
+    result = [row[0] for row in rows]
+    result = [name for name in result if name.casefold() not in MOVED_ITEM_LOOKUP_NAMES][:25]
+    return [app_commands.Choice(name=name, value=name) for name in result]
+
 
 def strip_accents(s):
     return alpha_str.sub("", ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').replace(" ", "-"))
@@ -1130,21 +1118,14 @@ async def pokemon_autocomplete(
         current: str
 ) -> List[Choice[str]]:
     if len(current) < 2:
-        return {}
-    else:
-        guild = await getGuilds(interaction)
-        version = version_converter[pokebotsettings[guild][11]]
-        query = f'SELECT name FROM pkmnStats WHERE clean_name LIKE "%{strip_accents(current)}%"' \
-                f' AND generation BETWEEN 1 AND 10 LIMIT 25'
-        result = [x[0] for x in database.custom_query(query, version=version)]
-        # LEGENDS_UB_ALIAS_AUTOCOMPLETE
-        alias_result = [name for name in POKEMON_ALIASES if current.casefold() in name.casefold()]
-        result = list(dict.fromkeys(alias_result + result))[:25]
+        return []
+    query = 'SELECT name FROM pkmnStats WHERE clean_name LIKE ? AND generation BETWEEN 1 AND 10 LIMIT 25'
+    rows = await asyncio.to_thread(autocomplete_query, query, (f'%{strip_accents(current)}%',))
+    result = [row[0] for row in rows]
+    alias_result = [name for name in POKEMON_ALIASES if current.casefold() in name.casefold()]
+    result = list(dict.fromkeys(alias_result + result))[:25]
+    return [app_commands.Choice(name=name, value=name) for name in result]
 
-        return [
-            app_commands.Choice(name=m_list, value=m_list)
-            for m_list in result
-        ]
 
 
 async def ability_autocomplete(
@@ -1152,18 +1133,12 @@ async def ability_autocomplete(
         current: str
 ) -> List[Choice[str]]:
     if len(current) < 2:
-        return {}
-    else:
-        guild = await getGuilds(interaction)
-        version = version_converter[pokebotsettings[guild][11]]
-        query = f'SELECT name FROM pkmnAbilities WHERE lower(name) LIKE "%{current}%"' \
-                f' LIMIT 25'
-        result = [x[0] for x in database.custom_query(query, version=version)]
+        return []
+    query = 'SELECT name FROM pkmnAbilities WHERE lower(name) LIKE ? LIMIT 25'
+    rows = await asyncio.to_thread(autocomplete_query, query, (f'%{current}%',))
+    result = [row[0] for row in rows]
+    return [app_commands.Choice(name=name, value=name) for name in result]
 
-        return [
-            app_commands.Choice(name=m_list, value=m_list)
-            for m_list in result
-        ]
 
 
 #######
@@ -1791,7 +1766,7 @@ async def pkmn_search_move_slash(inter, *, move: str):
 SLASH_COMMANDS.append(pkmn_search_move_slash)
 
 
-async def metronome_backend(type, lower, higher, version: str, exclude_silly: bool = False):
+async def metronome_backend(type, lower, higher, version: str, exclude_silly: bool = False, *, nonblocking: bool = False):
     clauses = []
     params = []
 
@@ -1837,7 +1812,10 @@ async def metronome_backend(type, lower, higher, version: str, exclude_silly: bo
     if clauses:
         query += ' WHERE ' + ' AND '.join(clauses)
     query += ' ORDER BY RANDOM() LIMIT 1'
-    result = database.custom_query(query, version=version, params=params)
+    if nonblocking:
+        result = await asyncio.to_thread(quick_read_query, query, params)
+    else:
+        result = database.custom_query(query, version=version, params=params)
     return result[0][0] if result else None
 
 
@@ -1920,7 +1898,11 @@ async def metronome_slash(
     version = version_converter[pokebotsettings[guild][11]]
     if power is not None and max_power is not None and power > max_power:
         power, max_power = max_power, power
-    move = await metronome_backend(type=move_type, lower=power, higher=max_power, version=version, exclude_silly=exclude_silly)
+    try:
+        move = await metronome_backend(type=move_type, lower=power, higher=max_power, version=version, exclude_silly=exclude_silly, nonblocking=True)
+    except sqlite3.OperationalError:
+        await inter.response.send_message("Move lookup is temporarily unavailable. Please try again.", ephemeral=True)
+        return
     if move is None:
         filters = []
         if move_type:
@@ -1934,8 +1916,9 @@ async def metronome_slash(
         detail = ' with ' + ' and '.join(filters) if filters else ''
         await inter.response.send_message(f'No moves were found{detail}.', ephemeral=True)
         return
+    await inter.response.defer(ephemeral=private)
     move_text = await move_backend(movename=move, version=version)
-    await inter.response.send_message(move_text, ephemeral=private)
+    await inter.edit_original_response(content=move_text)
 
 
 SLASH_COMMANDS.append(metronome_slash)
@@ -2216,13 +2199,17 @@ async def move_aggregator_tmp(poke: str, rank: typing.Optional[str], denote_move
     poke = resolve_pokemon_alias(poke)
     movelist = {}  # init final dict
     allPokes = [poke]
-    result = False
+    seen = {poke.casefold()}
     depth = -1
-    while result is not None:
-        query = f'SELECT previous FROM pkmnEvo WHERE name="{allPokes[-1]}"'
-        result = database.custom_query(query, multiple=False, version=version)
-        if result:
-            allPokes.append(result[0])
+    while True:
+        result = database.custom_query(
+            'SELECT previous FROM pkmnEvo WHERE name=?',
+            multiple=False, version=version, params=(allPokes[-1],)
+        )
+        if not result or not result[0] or result[0].casefold() in seen:
+            break
+        seen.add(result[0].casefold())
+        allPokes.append(result[0])
     for pkmn in allPokes:
         depth += 1
         tmp = await pkmnlearnshelper(pkmn, rank)
@@ -2354,12 +2341,16 @@ SLASH_COMMANDS.append(pkmn_search_learns_slash)
 async def move_aggregator(poke: str, rank: str, version: str) -> dict:
     movelist = {}  # init final dict
     allPokes = [poke]
-    result = False
-    while result is not None:
-        query = f'SELECT previous FROM pkmnEvo WHERE name="{allPokes[-1]}"'
-        result = database.custom_query(query, multiple=False, version=version)
-        if result:
-            allPokes.append(result[0])
+    seen = {poke.casefold()}
+    while True:
+        result = database.custom_query(
+            'SELECT previous FROM pkmnEvo WHERE name=?',
+            multiple=False, version=version, params=(allPokes[-1],)
+        )
+        if not result or not result[0] or result[0].casefold() in seen:
+            break
+        seen.add(result[0].casefold())
+        allPokes.append(result[0])
     for pkmn in allPokes:
         tmp = await pkmnlearnshelper(pkmn, rank, version=version)
         for x, y in list(tmp.items()):
@@ -2605,7 +2596,8 @@ async def pkmn_encounter(ctx, number: int, rank: str, pokelist: list,
         if name in pkmnLists:
             y = pkmn_random_driver(name, giveList=True)
             if y == 'None' or y == ['None']:
-                return '...but nothing was there. *(Rolled an empty %)*\n'
+                empty = '...but nothing was there. *(Rolled an empty %)*\n'
+                return (empty, None) if condense else empty
             for poke in y:
                 tempList.append(poke)
         else:
@@ -2623,11 +2615,13 @@ async def pkmn_encounter(ctx, number: int, rank: str, pokelist: list,
         number = 1
 
     if len(pokelist) == 0:
-        return 'Need at least one Pokémon in the list!'
+        empty = 'Need at least one Pokémon in the list!'
+        return (empty, None) if condense else empty
 
     # exceptions for master rank: 6 extra social, HP + 2, DEF/S.DEF + 2
 
     for pokeamount in range(number):
+        await asyncio.sleep(0)  # Let other Discord interactions acknowledge.
         if not exact_rank:
             # get a poke from the list
             nextpoke = random.choice(pokelist)
@@ -3148,13 +3142,18 @@ async def smart_pkmn_search_slash(inter,
             f'SELECT name FROM pkmnStats WHERE rank="{rank}" '
             f'AND generation BETWEEN 1 AND 10 ORDER BY RANDOM() LIMIT {number}'
         )
-        results = database.custom_query(query, version=version)
+        try:
+            results = await asyncio.to_thread(quick_read_query, query)
+        except sqlite3.OperationalError:
+            await inter.response.send_message("Pokémon lookup is temporarily unavailable. Please try again.", ephemeral=True)
+            return
         if not results:
             await inter.response.send_message(
                 f'No {rank} Pokémon were found.', ephemeral=True
             )
             return
 
+        await inter.response.defer()
         msg = ''
         view = None
         for count, (pkm,) in enumerate(results):
@@ -3174,6 +3173,7 @@ async def smart_pkmn_search_slash(inter,
         await send_big_msg(ctx=inter, arg=msg, codify=codify, view=view)
         return
 
+    await inter.response.defer()
     await pkmn_search_encounter(
         ctx=inter, number=number, numberMax=number, rank=rank.title(),
         pokelist=pokemon.split(', '), boss=smart_stats, condense=condense_info
@@ -3226,6 +3226,7 @@ async def send_named_pool_encounter(inter, pool, rank, condense_info=0, smart_st
         )
         return
 
+    await inter.response.defer()
     smart_stats = bool(smart_stats)
     condense_info = bool(condense_info)
     guild = await getGuilds(inter)
@@ -3331,12 +3332,17 @@ async def smart_region_search_slash(inter,
         f'SELECT name FROM pkmnStats WHERE rank="{rank}" '
         f'AND generation="{region_number}" ORDER BY RANDOM() LIMIT {number}'
     )
-    result = database.custom_query(query, version=version)
+    try:
+        result = await asyncio.to_thread(quick_read_query, query)
+    except sqlite3.OperationalError:
+        await inter.response.send_message("Pokémon lookup is temporarily unavailable. Please try again.", ephemeral=True)
+        return
     if not result:
         await inter.response.send_message(
             f'No {rank} Pokémon were found for {region}.', ephemeral=True
         )
         return
+    await inter.response.defer()
     pkm = result[0][0]
 
     msg = await pkmn_encounter(
